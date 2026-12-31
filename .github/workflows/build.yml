@@ -9,10 +9,13 @@ jobs:
         with:
           java-version: '25'
           distribution: 'microsoft'
-      - run: unzip -o 'myclient*.zip'
-      - run: chmod +x gradlew && ./gradlew build
-        working-directory: myclient
+      - run: |
+          ls -la
+          unzip -o digga-astra-fabric-1.21.11-source.zip
+          cd digga-astra
+          chmod +x gradlew
+          ./gradlew build
       - uses: actions/upload-artifact@v7
         with:
-          name: myclient-jar
-          path: myclient/build/libs/
+          name: digga-astra-jar
+          path: digga-astra/build/libs/
